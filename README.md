@@ -16,14 +16,38 @@ ChangeLens aims to simplify this process by analyzing source-code relationships 
 ## Key Features
 
 - **Multi-file Source Code Upload** – Upload multiple source-code files for analysis.
-- **Changed File Selection** – Identify the files selected for impact analysis.
+- **Changed File Selection** – Identify files selected for impact analysis.
 - **Dependency Analysis** – Examine relationships between source-code modules.
 - **Impact Detection** – Identify files that may be affected by a change.
-- **Risk Assessment** – Calculate a score to represent potential change risk.
+- **Risk Assessment** – Calculate a score representing potential change risk.
 - **Risk Classification** – Categorize risk into Low, Medium, and High levels.
 - **Analysis Dashboard** – Review dependency and impact analysis results.
 
 *Note: Complete end-to-end workflows and persistent analysis history are still subject to verification.*
+
+---
+
+## Application Screenshots
+
+### 1. Dashboard
+The main dashboard provides an overview of code analysis, risk assessment, and project information.
+
+![ChangeLens Dashboard](client/screenshots/dashboard.png)
+
+### 2. Risk Analysis
+Displays the change-risk assessment and helps identify potentially affected files.
+
+![ChangeLens Risk Analysis](client/screenshots/risk-analysis.png)
+
+### 3. Dependency Map
+Provides an overview of detected relationships between source-code modules.
+
+![ChangeLens Dependency Map](client/screenshots/dependency-map.png)
+
+### 4. Analysis History
+Displays the analysis history interface.
+
+![ChangeLens Analysis History](client/screenshots/analysis-history.png)
 
 ---
 
@@ -52,36 +76,36 @@ ChangeLens uses a modular frontend-backend architecture. The frontend communicat
                             ▼
                  ┌──────────────────────┐
                  │    React Frontend    │
-                 │      (Vite)          │
+                 │       (Vite)         │
                  └──────────┬───────────┘
                             │
-                       REST API
+                         REST API
                             │
                             ▼
                  ┌──────────────────────┐
                  │   Express Backend    │
                  │                      │
                  │  Analysis Controller │
-                 │     API Routes       │
+                 │      API Routes      │
                  └──────────┬───────────┘
                             │
                             ▼
                  ┌──────────────────────┐
-                 │ Dependency Analyzer  │
+                 │  Dependency Analyzer │
                  │                      │
                  │ Dependency Detection │
                  │ Impact Identification│
-                 │ Risk Assessment      │
+                 │   Risk Assessment    │
                  └──────────┬───────────┘
                             │
                             ▼
                  ┌──────────────────────┐
                  │       MongoDB        │
-                 │  Intended persistence│
+                 │ Intended persistence │
                  └──────────────────────┘
 ```
 
-*MongoDB persistence is intended but database connectivity and storage have not yet been fully verified.*
+*MongoDB persistence is intended, but database connectivity and storage have not yet been fully verified.*
 
 ### Project Structure
 
@@ -90,6 +114,11 @@ ChangeLens/
 │
 ├── client/
 │   ├── public/
+│   ├── screenshots/
+│   │   ├── dashboard.png
+│   │   ├── risk-analysis.png
+│   │   ├── dependency-map.png
+│   │   └── analysis-history.png
 │   ├── src/
 │   │   ├── App.jsx
 │   │   ├── App.css
@@ -204,21 +233,21 @@ Code0, an AI-assisted development extension for VS Code, was used during selecte
 ### Development Activity 1 – Dependency Analyzer Review
 
 - **Objective:** Review the dependency-analysis implementation.
-- **Code0 assistance:** Supported review of the dependency analyzer and possible implementation improvements.
+- **Code0 Assistance:** Supported review of the dependency analyzer and possible implementation improvements.
 - **Verification:** Inspected the analyzer source code and examined sample analysis output.
 - **Outcome:** Dependency-analysis functionality was developed.
 
 ### Development Activity 2 – Backend Organization
 
 - **Objective:** Review the structure of backend analysis functionality.
-- **Code0 assistance:** Supported review of the analysis controller and API route organization.
+- **Code0 Assistance:** Supported review of the analysis controller and API route organization.
 - **Verification:** Inspected the controller and route files.
 - **Outcome:** Backend functionality was separated into controller and route modules.
 
 ### Development Activity 3 – Frontend and Backend Integration
 
 - **Objective:** Work on connecting frontend functionality with backend analysis operations.
-- **Code0 assistance:** Integration suggestions were explored.
+- **Code0 Assistance:** Integration suggestions were explored.
 - **Verification:** Complete end-to-end verification remains pending.
 - **Outcome:** Integration work was carried out, with additional workflow testing required.
 
