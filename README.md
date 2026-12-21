@@ -30,21 +30,25 @@ ChangeLens aims to simplify this process by analyzing source-code relationships 
 ## Application Screenshots
 
 ### 1. Dashboard
+
 The main dashboard provides an overview of code analysis, risk assessment, and project information.
 
 ![ChangeLens Dashboard](client/screenshots/dashboard.png)
 
 ### 2. Risk Analysis
+
 Displays the change-risk assessment and helps identify potentially affected files.
 
 ![ChangeLens Risk Analysis](client/screenshots/risk-analysis.png)
 
 ### 3. Dependency Map
+
 Provides an overview of detected relationships between source-code modules.
 
 ![ChangeLens Dependency Map](client/screenshots/dependency-map.png)
 
 ### 4. Analysis History
+
 Displays the analysis history interface.
 
 ![ChangeLens Analysis History](client/screenshots/analysis-history.png)
@@ -57,7 +61,7 @@ Displays the analysis history interface.
 |---|---|
 | Frontend | React.js, Vite |
 | Backend | Node.js, Express.js |
-| Database | MongoDB |
+| Database | MongoDB Atlas (integration in progress) |
 | API | REST API |
 | Version Control | Git and GitHub |
 | Development Assistance | Code0 for VS Code |
@@ -208,21 +212,25 @@ Open the local development URL displayed in the terminal.
 
 ## Testing and Verification
 
-Sample JavaScript files have been used during development to examine dependency-analysis behavior.
+ChangeLens has undergone initial manual testing during development.
 
-The following areas require testing and verification:
+### Verified During Development
 
-- Source-code file analysis.
-- Dependency relationship identification.
-- Impacted-file detection.
-- Risk-score calculation.
-- Dashboard result presentation.
-- File-upload functionality.
-- Frontend and backend integration.
-- MongoDB connectivity and persistent storage.
-- Invalid input handling and error responses.
+- Backend server startup and API availability.
+- Frontend and backend communication during local testing.
+- Source-code file upload and analysis workflow.
+- Display of analysis results in the application.
 
-Further testing across different project structures is required before considering all workflows production-ready.
+### Pending Verification
+
+- Dependency detection across different project structures.
+- Accuracy of impacted-file identification.
+- Risk-score calculation across different input scenarios.
+- Invalid file and input handling.
+- MongoDB Atlas connectivity and persistent storage.
+- Analysis history persistence after refreshing the application.
+
+Further testing is required to improve reliability and verify all workflows across different project structures.
 
 ---
 
