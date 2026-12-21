@@ -1,57 +1,47 @@
-# ChangeLens
+# ChangeLens – Source Code Change Impact Analyzer
 
-### Intelligent Code Change Impact & Risk Analysis Platform
+ChangeLens is a MERN-based application designed to analyze source-code dependencies and identify which files may be affected when a particular file is changed.
 
-**Understand the impact of code changes before they become problems.**
-
-ChangeLens is a full-stack web application designed to help developers understand how changes in source code can affect other parts of a project. It analyzes module dependencies, identifies potentially impacted files, and calculates a change-risk score to support safer software development.
+It helps developers understand dependency relationships, estimate change impact, and assess potential project risk before making code modifications.
 
 ---
 
-## Overview
+## Project Overview
 
-In software development, modifying one file can unexpectedly affect several connected modules. Identifying these dependencies manually can be time-consuming.
+When developers modify source code, other files that depend on the modified file may also be affected.
 
-ChangeLens aims to simplify this process by analyzing source-code relationships and presenting potential change impacts in an understandable format.
+ChangeLens addresses this problem by analyzing uploaded source files, identifying their dependencies, finding potentially impacted files, and calculating a risk score.
+
+The application provides a dashboard with risk information, impact analysis, dependency information, and analysis history.
 
 ## Key Features
 
-- **Multi-file Source Code Upload** – Upload multiple source-code files for analysis.
-- **Changed File Selection** – Select files that have been modified.
-- **Dependency Analysis** – Examine relationships between source-code modules.
-- **Impact Detection** – Identify files that may be affected by a change.
-- **Risk Assessment** – Calculate a score representing potential change risk.
-- **Risk Classification** – Categorize risk into Low, Medium, and High levels.
-- **Analysis Dashboard** – Review dependency and impact analysis results.
-- **Dependency Visualization** – View relationships between project files.
-
-**Note:** Persistent analysis history and MongoDB-backed storage are not yet verified.
-
----
+- Upload JavaScript, JSX, and TypeScript source files.
+- Select changed files for impact analysis.
+- Extract static dependencies using Babel Parser.
+- Build a dependency graph.
+- Identify files that depend on changed files.
+- Calculate a change risk score.
+- Display risk levels: Low, Medium, and High.
+- View impacted files and dependency information.
+- Display analysis history during the current session.
+- Provide backend API validation and error messages.
 
 ## Application Screenshots
 
-### 1. Dashboard
-
-The main dashboard provides an overview of code analysis, risk assessment, and project information.
+### Dashboard
 
 ![ChangeLens Dashboard](client/screenshots/dashboard.png)
 
-### 2. Risk Analysis
-
-Displays the change-risk assessment and helps identify potentially affected files.
+### Risk Analysis
 
 ![ChangeLens Risk Analysis](client/screenshots/risk-analysis.png)
 
-### 3. Dependency Map
-
-Provides an overview of detected relationships between source-code modules.
+### Dependency Map
 
 ![ChangeLens Dependency Map](client/screenshots/dependency-map.png)
 
-### 4. Analysis History
-
-Displays the analysis history interface.
+### Analysis History
 
 ![ChangeLens Analysis History](client/screenshots/analysis-history.png)
 
@@ -59,313 +49,426 @@ Displays the analysis history interface.
 
 ## Technology Stack
 
-| Component | Technology |
+| Technology | Purpose |
 |---|---|
-| Frontend | React.js, Vite |
-| Backend | Node.js, Express.js |
-| Database | MongoDB Atlas (integration in progress) |
-| Code Parsing | Babel Parser |
-| API | REST API |
-| Version Control | Git and GitHub |
-| AI Development Assistance | CodeZero for VS Code |
-
----
+| React | Frontend user interface |
+| Vite | Frontend development and build tool |
+| Node.js | Backend runtime |
+| Express.js | REST API |
+| MongoDB Atlas | Planned database integration |
+| Mongoose | MongoDB connection |
+| Babel Parser | JavaScript dependency extraction |
+| CSS | Application styling |
+| Git and GitHub | Version control and source-code hosting |
+| CodeZero | AI-assisted development and code review |
 
 ## System Architecture
 
-ChangeLens follows a modular frontend-backend architecture.
-
-1. The developer uploads source-code files through the React frontend.
-2. The frontend sends file contents and selected changed-file paths to the Express backend.
-3. The analysis controller validates the request.
-4. The dependency analyzer extracts imports and builds a dependency graph.
-5. The analyzer identifies impacted files and calculates a risk score.
-6. The backend returns the analysis results to the frontend.
-
 ```text
-                 Developer
-                     |
-                     v
-              React Frontend
-                  (Vite)
-                     |
-                  REST API
-                     |
-                     v
-              Express Backend
-                     |
-              Analysis Controller
-                     |
-                     v
-             Dependency Analyzer
-                     |
-          +----------+-----------+
-          |          |           |
-          v          v           v
-       Import     Impact       Risk
-      Detection  Detection   Assessment
-                     |
-                     v
-              Analysis Results
-                     |
-                     v
-              React Dashboard
-
-          MongoDB Atlas
-       (Persistence intended;
-        integration in progress)
+              USER
+                |
+                v
+       REACT FRONTEND
+                |
+       Upload Source Files
+                |
+       Select Changed Files
+                |
+                v
+        EXPRESS REST API
+                |
+                v
+       ANALYSIS CONTROLLER
+                |
+                v
+       DEPENDENCY ANALYZER
+                |
+        +-------+-------+
+        |       |       |
+        v       v       v
+     Extract  Build   Calculate
+     Imports  Graph   Risk Score
+        |       |       |
+        +-------+-------+
+                |
+                v
+        IMPACTED FILES
+                |
+                v
+       ANALYSIS RESULTS
+                |
+                v
+       REACT DASHBOARD
 ```
 
-### Project Structure
+MongoDB Atlas integration is planned but is not yet verified as operational. Analysis history currently remains in frontend session state.
+
+## Project Structure
 
 ```text
 ChangeLens/
-│
-├── client/
-│   ├── public/
-│   ├── screenshots/
-│   │   ├── dashboard.png
-│   │   ├── risk-analysis.png
-│   │   ├── dependency-map.png
-│   │   └── analysis-history.png
-│   ├── src/
-│   │   ├── App.jsx
-│   │   ├── App.css
-│   │   ├── index.css
-│   │   └── main.jsx
-│   ├── package.json
-│   └── vite.config.js
-│
-├── server/
-│   ├── src/
-│   │   ├── controllers/
-│   │   │   └── analysisController.js
-│   │   ├── routes/
-│   │   │   └── analysisRoutes.js
-│   │   ├── services/
-│   │   │   └── dependencyAnalyzer.js
-│   │   └── server.js
-│   └── package.json
-│
-├── .gitignore
-└── README.md
+|
+|-- client/
+|   |-- src/
+|   |   |-- App.jsx
+|   |   |-- App.css
+|   |
+|   |-- screenshots/
+|   |   |-- dashboard.png
+|   |   |-- risk-analysis.png
+|   |   |-- dependency-map.png
+|   |   |-- analysis-history.png
+|   |
+|   |-- package.json
+|
+|-- server/
+|   |-- src/
+|   |   |-- controllers/
+|   |   |   |-- analysisController.js
+|   |   |
+|   |   |-- routes/
+|   |   |   |-- analysisRoutes.js
+|   |   |
+|   |   |-- services/
+|   |   |   |-- dependencyAnalyzer.js
+|   |   |
+|   |   |-- server.js
+|   |
+|   |-- package.json
+|
+|-- docs/
+|   |-- codezero-evidence/
+|       |-- activity-1.png
+|       |-- activity-2.png
+|       |-- activity-3.png
+|       |-- activity-4.png
+|
+|-- README.md
+|-- .gitignore
 ```
 
----
-
-## Getting Started
-
-Follow these instructions to run the project locally.
+## Installation and Setup
 
 ### Prerequisites
 
 - Node.js
 - npm
 - Git
-- MongoDB connection string (for database functionality)
 
-### 1. Clone the Repository
+### 1. Clone the repository
 
 ```bash
 git clone https://github.com/divyadharshinir30/ChangeLens.git
 cd ChangeLens
 ```
 
-### 2. Install Backend Dependencies
+### 2. Install backend dependencies
 
 ```bash
 cd server
 npm install
 ```
 
-### 3. Configure Environment Variables
+### 3. Configure environment variables
 
-Create a `.env` file inside the `server` directory.
+Create a `.env` file inside the `server` folder.
 
 ```env
 PORT=5000
-MONGODB_URI=YOUR_MONGODB_CONNECTION_STRING
+MONGODB_URI=your_mongodb_connection_string
 ```
 
-Replace the placeholder with your MongoDB connection string.
+MongoDB configuration is optional for running the application in local development mode.
 
-**Security:** Never commit your `.env` file, database credentials, or other secrets to GitHub.
+Do not commit your actual database credentials.
 
-### 4. Start the Backend
+### 4. Start the backend
 
-From the `server` directory, run:
+From the `server` folder:
 
 ```bash
 npm run dev
 ```
 
-The backend runs on:
+The backend runs at:
 
 ```text
 http://localhost:5000
 ```
 
-### 5. Install and Start the Frontend
+### 5. Install frontend dependencies
 
-Open a second terminal from the project root and run:
+Open another terminal:
 
 ```bash
 cd client
 npm install
+```
+
+### 6. Start the frontend
+
+```bash
 npm run dev
 ```
 
-Open the local development URL displayed in the terminal.
+Open the local URL displayed by Vite in your terminal, usually:
+
+```text
+http://localhost:5173
+```
 
 ---
 
-## API Overview
+## API Documentation
 
-| Method | Endpoint | Description |
-|---|---|---|
-| GET | `/api/health` | Checks backend availability |
-| POST | `/api/analysis` | Analyzes uploaded source files and identifies potential impact |
+### Health Check
 
-### Analysis Request
+**Endpoint**
 
-The analysis endpoint accepts file information and the selected changed-file paths.
+```http
+GET /api/health
+```
 
-Example request structure:
+Checks whether the backend server is running.
+
+### Run Change Impact Analysis
+
+**Endpoint**
+
+```http
+POST /api/analysis
+```
+
+**Request body example**
 
 ```json
 {
   "files": [
     {
-      "path": "src/App.js",
+      "path": "App.js",
       "content": "import Header from './Header';"
     },
     {
-      "path": "src/Header.js",
+      "path": "Header.js",
       "content": "export default function Header() {}"
     }
   ],
   "changedFiles": [
-    "src/Header.js"
+    "Header.js"
   ]
 }
 ```
+
+The API processes the uploaded source files and returns analysis information, including:
+
+- Changed files
+- Impacted files
+- Total file count
+- Impacted file count
+- Risk score
+- Risk level
+- Dependency graph
+
+---
+
+## Dependency Analysis Approach
+
+ChangeLens uses Babel Parser to inspect JavaScript and related source files.
+
+The dependency analysis process includes:
+
+1. Parse source code into an Abstract Syntax Tree (AST).
+2. Extract static import and export dependencies.
+3. Resolve supported relative file paths.
+4. Build a dependency graph.
+5. Traverse the graph to identify files that depend on changed files.
+6. Calculate a risk score based on changed-file and impacted-file counts.
+
+### Risk Calculation
+
+The current risk score formula is:
+
+```javascript
+Math.min(
+  100,
+  changedFiles.length * 15 + impacted.length * 10
+);
+```
+
+Risk levels:
+
+| Risk Score | Risk Level |
+|---|---|
+| 0–34 | Low |
+| 35–69 | Medium |
+| 70–100 | High |
+
+The score is an estimate based on dependency impact, not a guarantee of actual software defects.
 
 ---
 
 ## Testing and Verification
 
-ChangeLens has undergone initial manual testing during development.
+The following workflows have been exercised during development:
 
-### Verified During Development
+- Backend server startup.
+- Frontend application startup.
+- Frontend communication with the backend analysis endpoint.
+- Source-file upload and analysis workflow.
+- Display of risk overview and impact analysis.
+- Dependency information display.
+- Analysis history display during the current session.
+- Git repository setup and GitHub push.
 
-- Backend server startup and API availability.
-- Frontend and backend communication during local testing.
-- Source-code file upload and analysis workflow.
-- Display of analysis results in the application.
-- Display of risk and dependency analysis information.
+### Known Limitations
 
-### Pending Verification
-
-- Dependency detection across different project structures.
-- Accuracy of impacted-file identification across different input scenarios.
-- Risk-score calculation across different input scenarios.
-- Invalid file and input handling across different cases.
-- MongoDB Atlas connectivity and persistent storage.
-- Analysis history persistence after refreshing the application.
-
-Further testing is required to improve reliability and verify all workflows across different project structures.
-
----
-
-## CodeZero AI Development Experience
-
-CodeZero, an AI-assisted development extension for VS Code, was used during selected development activities to review project architecture, dependency analysis, and backend validation.
-
-AI-generated suggestions were independently compared with the actual source code to check their accuracy.
-
-### Activity 1: Project Architecture Analysis
-
-**Tool used:** CodeZero AI
-
-**Objective:** Understand the ChangeLens project structure, component responsibilities, backend architecture, and analysis workflow.
-
-**Activity performed:** Asked CodeZero to review the frontend and backend folder structures, explain the main files, describe frontend-backend communication, and identify architectural improvements.
-
-**AI assistance:** CodeZero provided an architectural overview, explained the Express routes, analysis controller, dependency analysis service, and suggested improvements involving persistence, testing, validation, and maintainability.
-
-**Independent verification:** Reviewed `client/src/App.jsx` and verified the actual `fetch()` implementation. Confirmed that the frontend sends file contents and changed-file information to the backend through `POST /api/analysis`.
-
-**Outcome:** Gained a clearer understanding of the project architecture and identified MongoDB persistence and analysis-history storage as areas requiring further improvement. An inaccurate AI finding about frontend-backend communication was identified and corrected through source-code verification.
-
-### Activity 2: Dependency Analysis Implementation Review
-
-**Tool used:** CodeZero AI
-
-**Objective:** Review the dependency extraction, dependency graph construction, impacted-file identification, and risk-score calculation.
-
-**Activity performed:** Asked CodeZero to inspect `server/src/services/dependencyAnalyzer.js` and identify implementation details, possible bugs, edge cases, and limitations.
-
-**AI assistance:** CodeZero explained the use of Babel Parser for extracting static imports and exports, relative-import resolution, dependency graph construction, breadth-first search for impacted-file identification, and the risk-scoring formula.
-
-**Independent verification:** Manually inspected `dependencyAnalyzer.js` and verified the parsing logic, supported file extensions, relative-import handling, impacted-file traversal, and risk-score calculation.
-
-**Outcome:** Improved understanding of the dependency-analysis algorithm and identified limitations involving dynamic imports, external dependencies, changed-file path normalization, and the count-based risk-scoring approach.
-
-### Activity 3: Backend Validation and Error-Handling Review
-
-**Tool used:** CodeZero AI
-
-**Objective:** Review backend request validation, error handling, API routing, and potential security weaknesses.
-
-**Activity performed:** Asked CodeZero to inspect `analysisController.js`, `analysisRoutes.js`, and `server.js` and identify validation gaps, error-handling issues, and security improvements.
-
-**AI assistance:** CodeZero identified existing request validation, the 1 MB JSON body limit, permissive CORS configuration, missing rate limiting and authentication, and opportunities to improve error handling and input-size restrictions.
-
-**Independent verification:** Manually inspected all three backend files. Confirmed that the controller validates the `files` and `changedFiles` arrays, the router registers `POST /api/analysis`, and the server configures CORS and JSON parsing with a 1 MB limit. Also verified that MongoDB connection failures are caught and the server continues in local development mode.
-
-**Outcome:** Improved understanding of backend request handling and identified areas for future improvements, including stricter input validation, safer error responses, request-rate limiting, and production CORS configuration.
+- MongoDB Atlas connectivity and persistent database storage are not yet verified.
+- Analysis history is stored in React state and does not persist after a page refresh.
+- Dependency extraction focuses on supported static import and export declarations.
+- Dynamic imports and external package dependencies are not fully analyzed.
+- Dependency resolution supports a limited set of relative file extensions.
+- Risk scoring is count-based and can be improved with more advanced dependency metrics.
+- The backend API URL is currently configured for local development.
+- Additional validation and automated test coverage are recommended.
 
 ---
 
-## Current Limitations
+## CodeZero AI-Assisted Development Experience
 
-- MongoDB Atlas connectivity and persistent analysis history require further verification.
-- Dynamic JavaScript imports are not currently supported.
-- External package imports are not resolved as project dependencies.
-- Additional testing is needed for different source-code structures and import patterns.
-- Risk scoring is based on the number of changed and impacted files rather than deeper code complexity or module criticality.
-- Additional validation and security improvements are required before production use.
+CodeZero was used as an AI-assisted development tool to review the ChangeLens project architecture, backend dependency analysis, validation and error handling, and React frontend implementation.
+
+The AI suggestions were reviewed against the project's source code. Recommendations were treated as review findings rather than automatically accepted code changes.
+
+### Activity 1 – Project Architecture Analysis
+
+**Objective:** Understand the overall MERN project architecture and the responsibilities of the main frontend and backend files.
+
+**AI assistance:**
+- Reviewed the frontend and backend folder structure.
+- Explained the purpose of important project files.
+- Described the analysis workflow.
+- Identified possible architecture improvements.
+
+**Independent verification:**
+- Checked the frontend API request in `App.jsx`.
+- Confirmed that the frontend communicates with the backend through the `/api/analysis` endpoint.
+- Reviewed the backend routes, controller, and dependency analyzer.
+
+**Outcome:** Improved understanding of the application architecture and identified database persistence and maintainability as areas for future improvement.
+
+**Evidence:** [View Activity 1 Screenshot](docs/codezero-evidence/activity-1.png)
+
+### Activity 2 – Dependency Analysis Implementation Review
+
+**Objective:** Review the dependency extraction, dependency graph, impacted-file detection, and risk-scoring implementation.
+
+**AI assistance:**
+- Explained Babel Parser and AST-based dependency extraction.
+- Reviewed relative import resolution.
+- Explained graph construction and breadth-first traversal.
+- Evaluated the current risk-scoring formula.
+- Identified edge cases and possible improvements.
+
+**Independent verification:**
+- Examined `server/src/services/dependencyAnalyzer.js`.
+- Verified the static import and export extraction logic.
+- Checked the supported relative file extensions.
+- Confirmed the impacted-file traversal and risk-score formula.
+
+**Outcome:** Identified limitations involving dynamic imports, external packages, path normalization, and count-based risk scoring.
+
+**Evidence:** [View Activity 2 Screenshot](docs/codezero-evidence/activity-2.png)
+
+### Activity 3 – Backend Validation and Error-Handling Review
+
+**Objective:** Review backend request validation, error handling, and security considerations.
+
+**AI assistance:**
+- Examined request validation.
+- Reviewed the analysis controller and API routes.
+- Identified potential input-validation gaps.
+- Reviewed CORS configuration and request-size limitations.
+- Suggested improvements for error handling and security.
+
+**Independent verification:**
+- Examined `analysisController.js`.
+- Checked `analysisRoutes.js`.
+- Reviewed `server.js`.
+- Confirmed the JSON request-size limit and MongoDB connection fallback.
+- Identified that unexpected controller errors are currently returned as HTTP 400 responses.
+
+**Outcome:** Identified improvements involving stricter input validation, CORS configuration, error classification, and request protection.
+
+**Evidence:** [View Activity 3 Screenshot](docs/codezero-evidence/activity-3.png)
+
+### Activity 4 – React Frontend Implementation Review
+
+**Objective:** Evaluate the React frontend implementation and identify usability and validation improvements.
+
+**AI assistance:**
+- Reviewed state management using React hooks.
+- Examined source-file upload and changed-file selection.
+- Reviewed frontend-to-backend communication.
+- Evaluated loading states and error messages.
+- Examined risk analysis, dependency map, and history views.
+- Suggested usability and maintainability improvements.
+
+**Key findings from the AI review:**
+- File selection and changed-file input may be lost during page navigation.
+- File path mismatches may cause analysis requests to fail.
+- Client-side validation can be strengthened.
+- API response handling and error messages can be improved.
+- Analysis history could be made persistent.
+- The frontend could benefit from smaller reusable components.
+- The dependency map could provide a clearer visual representation.
+
+**Independent verification:** The frontend files `App.jsx` and `App.css` were inspected as part of the review. The findings and recommendations were recorded for further verification and prioritization.
+
+**Outcome:** Established a frontend improvement plan focused on usability, validation, API reliability, and maintainability. These recommendations are not all implemented in the current version.
+
+**Evidence:** [View Activity 4 Screenshot](docs/codezero-evidence/activity-4.png)
+
+### CodeZero Activity Summary
+
+| Activity | Review Area | Evidence |
+|---|---|---|
+| 1 | Project architecture | Screenshot 1 |
+| 2 | Dependency analysis | Screenshot 2 |
+| 3 | Backend validation and errors | Screenshot 3 |
+| 4 | React frontend review | Screenshot 4 |
+
+The CodeZero reviews supported the development process by helping identify implementation details, possible edge cases, and areas for improvement. Source-code verification was used to assess the AI-generated findings before documenting them.
 
 ---
 
 ## Future Enhancements
 
-- Complete and verify MongoDB-backed analysis history.
-- Expand support for programming languages and import patterns.
-- Improve dependency visualization.
-- Increase automated testing coverage.
-- Strengthen input validation and error handling.
-- Introduce more advanced risk-assessment techniques.
-- Enhance analysis reporting and usability.
+- Complete and verify MongoDB Atlas integration.
+- Persist analysis history in the database.
+- Improve file and folder upload handling.
+- Add stronger frontend validation.
+- Improve dependency visualization with nodes and edges.
+- Enhance risk scoring using dependency importance and complexity.
+- Add automated unit and integration tests.
+- Improve API configuration for deployment.
+- Split the frontend into reusable components.
 
 ---
 
 ## Project Status
 
-**Under Development**
+The ChangeLens frontend and backend analysis workflow has been implemented and exercised locally.
 
-ChangeLens demonstrates an approach to source-code dependency analysis and change-impact assessment. Further database integration, workflow verification, and testing are planned improvements.
+Database persistence, additional automated testing, and deployment remain future improvements.
 
----
+## Repository
+
+**GitHub:** https://github.com/divyadharshinir30/ChangeLens
 
 ## Author
 
 **Divya Dharshini**
 
-GitHub: [@divyadharshinir30](https://github.com/divyadharshinir30)
+MERN Stack Software Developer Internship Technical Assessment
 
-Project Repository: [ChangeLens](https://github.com/divyadharshinir30/ChangeLens)
-
----
-
-*Built as a software development project focused on understanding code dependencies and reducing change-related risks.*
+**Frigga Cloud Labs**
