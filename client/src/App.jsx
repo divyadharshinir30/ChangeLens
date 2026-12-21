@@ -2,13 +2,6 @@
 import { useState } from "react";
 import "./App.css";
 
-const initialStats = [
-  { label: "Total modules", value: "128", note: "Project statistics update after analysis", icon: "▦", trend: "positive" },
-  { label: "Dependencies", value: "346", note: "Project dependency overview", icon: "⌘", trend: "positive" },
-  { label: "Files impacted", value: "24", note: "Awaiting analysis", icon: "◇", trend: "neutral" },
-  { label: "Average risk score", value: "38/100", note: "Sample dashboard value", icon: "↗", trend: "positive" },
-];
-
 const menuItems = [
   { label: "Overview", icon: "▦" },
   { label: "Dependency Map", icon: "⌘" },
@@ -25,6 +18,47 @@ function App() {
   const [history, setHistory] = useState([]);
 
   const changePage = (page) => setActivePage(page);
+
+  const dependencyGraph = result?.dependencyGraph || {};
+
+  const dependencyCount = Object.values(dependencyGraph).reduce(
+    (total, dependencies) =>
+      total + (Array.isArray(dependencies) ? dependencies.length : 0),
+    0
+  );
+
+  const totalFiles =
+    result?.totalFiles ?? Object.keys(dependencyGraph).length;
+
+  const impactedCount = result?.impactedCount ?? 0;
+  const riskScore = Number(result?.riskScore ?? 0);
+
+  const stats = [
+    {
+      label: "Total files",
+      value: result ? totalFiles : "--",
+      note: result ? "Files included in this analysis" : "Awaiting analysis",
+      icon: "▦",
+    },
+    {
+      label: "Dependencies",
+      value: result ? dependencyCount : "--",
+      note: result ? "Detected file relationships" : "Awaiting analysis",
+      icon: "⌘",
+    },
+    {
+      label: "Files impacted",
+      value: result ? impactedCount : "--",
+      note: result ? "Files affected by changes" : "Awaiting analysis",
+      icon: "◇",
+    },
+    {
+      label: "Latest risk score",
+      value: result ? `${riskScore}/100` : "--",
+      note: result ? `Risk level: ${result.riskLevel}` : "Awaiting analysis",
+      icon: "↗",
+    },
+  ];
 
   const handleFiles = async () => {
     setLoading(true);
@@ -56,19 +90,20 @@ function App() {
         throw new Error("Please enter at least one changed file.");
       }
 
-      const payload = {
-        files: fileEntries,
-        changedFiles,
-      };
-
-      const response = await fetch("http://localhost:5000/api/analysis", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify(payload),
-      });
+      const response = await fetch(
+        "http://localhost:5000/api/analysis",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify({
+            files: fileEntries,
+            changedFiles,
+          }),
+        }
+      );
 
       const data = await response.json();
 
@@ -76,7 +111,10 @@ function App() {
         throw new Error(data.message || "Analysis request failed.");
       }
 
-      const analysis = data.data;
+      const analysis = {
+        ...data.data,
+        changedFiles: data.data.changedFiles || changedFiles,
+      };
 
       setResult(analysis);
 
@@ -88,9 +126,10 @@ function App() {
         },
         ...previous,
       ]);
-
     } catch (err) {
-      setError(err.message || "An unexpected error occurred.");
+      setError(
+        err.message || "An unexpected error occurred."
+      );
     } finally {
       setLoading(false);
     }
@@ -104,7 +143,9 @@ function App() {
           <div className="brand-logo">C</div>
           <div>
             <div className="brand-name">ChangeLens</div>
-            <div className="brand-caption">INTELLIGENCE PLATFORM</div>
+            <div className="brand-caption">
+              INTELLIGENCE PLATFORM
+            </div>
           </div>
         </div>
 
@@ -125,7 +166,9 @@ function App() {
           {menuItems.map((item) => (
             <button
               key={item.label}
-              className={`nav-item ${activePage === item.label ? "active" : ""}`}
+              className={`nav-item ${
+                activePage === item.label ? "active" : ""
+              }`}
               onClick={() => changePage(item.label)}
             >
               <span className="nav-icon">{item.icon}</span>
@@ -159,9 +202,13 @@ function App() {
           <div className="topbar-actions">
             <div className="system-status">
               <span className="online-dot" />
-              All systems operational
+              Backend status depends on connection
             </div>
-            <button className="icon-button" aria-label="Notifications" title="Notifications">
+            <button
+              className="icon-button"
+              aria-label="Notifications"
+              title="Notifications"
+            >
               ♧
             </button>
             <div className="profile-avatar">D</div>
@@ -179,8 +226,8 @@ function App() {
                 </div>
                 <h1>Understand the impact.</h1>
                 <p>
-                  See what changes, what breaks, and what needs testing —
-                  before you ship.
+                  See what changes, what breaks, and what needs testing
+                  — before you ship.
                 </p>
               </div>
             </section>
@@ -190,7 +237,9 @@ function App() {
               <div className="project-main">
                 <div className="project-icon">⌘</div>
                 <div>
-                  <div className="project-label">CURRENT PROJECT</div>
+                  <div className="project-label">
+                    CURRENT PROJECT
+                  </div>
                   <div className="project-name">{project}</div>
                 </div>
                 <span className="branch-tag">⑂ main</span>
@@ -199,7 +248,7 @@ function App() {
               <div className="project-actions">
                 <span className="connected">
                   <span className="online-dot" />
-                  Project connected
+                  Project selected
                 </span>
 
                 <select
@@ -208,30 +257,45 @@ function App() {
                   onChange={(event) => setProject(event.target.value)}
                   aria-label="Choose project"
                 >
-                  <option value="ecommerce-backend">ecommerce-backend</option>
-                  <option value="payment-service">payment-service</option>
-                  <option value="customer-portal">customer-portal</option>
+                  <option value="ecommerce-backend">
+                    ecommerce-backend
+                  </option>
+                  <option value="payment-service">
+                    payment-service
+                  </option>
+                  <option value="customer-portal">
+                    customer-portal
+                  </option>
                 </select>
               </div>
             </section>
 
-            {/* STATISTICS */}
+            {/* DYNAMIC STATISTICS */}
             <section className="stats-grid">
-              {initialStats.map((stat) => (
+              {stats.map((stat) => (
                 <article className="stat-card" key={stat.label}>
                   <div className="stat-top">
-                    <span className="stat-label">{stat.label}</span>
-                    <span className="stat-icon">{stat.icon}</span>
+                    <span className="stat-label">
+                      {stat.label}
+                    </span>
+                    <span className="stat-icon">
+                      {stat.icon}
+                    </span>
                   </div>
                   <div className="stat-value">{stat.value}</div>
-                  <div className={`stat-note ${stat.trend}`}>{stat.note}</div>
+                  <div className="stat-note">
+                    {stat.note}
+                  </div>
                 </article>
               ))}
             </section>
 
             {/* ANALYSIS AND RISK */}
             <section className="dashboard-grid">
-              <article className="panel analysis-panel" id="analysis-panel">
+              <article
+                className="panel analysis-panel"
+                id="analysis-panel"
+              >
                 <div className="panel-heading">
                   <div>
                     <div className="eyebrow">NEW ANALYSIS</div>
@@ -239,12 +303,13 @@ function App() {
                   </div>
                   <span className="ready-badge">
                     <span className="online-dot" />
-                    READY
+                    {loading ? "RUNNING" : "READY"}
                   </span>
                 </div>
 
                 <p className="panel-description">
-                  Select source files and identify which files have changed.
+                  Select source files and identify which files have
+                  changed.
                 </p>
 
                 <label className="field-label" htmlFor="file-upload">
@@ -259,7 +324,10 @@ function App() {
                   disabled={loading}
                 />
 
-                <label htmlFor="changed-files" style={{ marginTop: 8 }}>
+                <label
+                  htmlFor="changed-files"
+                  style={{ marginTop: 8 }}
+                >
                   CHANGED FILES (comma separated):
                 </label>
 
@@ -275,7 +343,7 @@ function App() {
                   onClick={handleFiles}
                   disabled={loading}
                 >
-                  {loading ? "Analyzing..." : "Analyze"}
+                  {loading ? "Analyzing..." : "Analyze Impact →"}
                 </button>
 
                 {error && (
@@ -287,7 +355,7 @@ function App() {
                 {result && (
                   <div className="success-message">
                     Analysis completed successfully.
-                    Risk score: {result.riskScore}/100
+                    Risk score: {riskScore}/100
                   </div>
                 )}
               </article>
@@ -309,9 +377,20 @@ function App() {
                 </button>
 
                 <div className="risk-content">
-                  <div className="risk-gauge">
+                  <div
+                    className="risk-gauge"
+                    style={{
+                      background: result
+                        ? `conic-gradient(#a58b64 ${
+                            Math.min(Math.max(riskScore, 0), 100) * 3.6
+                          }deg, #e8e1d6 0deg)`
+                        : undefined,
+                    }}
+                  >
                     <div className="gauge-inner">
-                      <strong>{result ? result.riskScore : "--"}</strong>
+                      <strong>
+                        {result ? riskScore : "--"}
+                      </strong>
                       <span>/ 100</span>
                     </div>
                   </div>
@@ -326,15 +405,17 @@ function App() {
                         </div>
                         <div>
                           Impacted files
-                          <strong>{result.impactedCount}</strong>
+                          <strong>{impactedCount}</strong>
                         </div>
                         <div>
                           Total files
-                          <strong>{result.totalFiles}</strong>
+                          <strong>{totalFiles}</strong>
                         </div>
                       </div>
                     ) : (
-                      <p>Run an analysis to view actual risk results.</p>
+                      <p>
+                        Run an analysis to view actual risk results.
+                      </p>
                     )}
                   </div>
                 </div>
@@ -358,7 +439,8 @@ function App() {
 
                 {result && (
                   <p>
-                    {result.totalFiles} files analyzed · {result.impactedCount} impacted
+                    {totalFiles} files analyzed · {impactedCount} impacted
+                    · {dependencyCount} dependencies
                   </p>
                 )}
               </section>
@@ -375,12 +457,19 @@ function App() {
 
             {result?.dependencyGraph ? (
               <div className="dependency-list">
-                {Object.entries(result.dependencyGraph).map(([file, dependencies]) => (
-                  <div className="history-row" key={file}>
-                    <strong>{file}</strong>
-                    <span>{dependencies.join(", ") || "No dependencies"}</span>
-                  </div>
-                ))}
+                {Object.entries(result.dependencyGraph).map(
+                  ([file, dependencies]) => (
+                    <div className="history-row" key={file}>
+                      <strong>{file}</strong>
+                      <span>
+                        {Array.isArray(dependencies) &&
+                        dependencies.length
+                          ? dependencies.join(", ")
+                          : "No dependencies"}
+                      </span>
+                    </div>
+                  )
+                )}
               </div>
             ) : (
               <p className="graph-caption">
@@ -400,11 +489,13 @@ function App() {
               <div className="impact-summary">
                 <div>
                   <span>Changed files</span>
-                  <strong>{result.changedFiles.join(", ")}</strong>
+                  <strong>
+                    {(result.changedFiles || []).join(", ")}
+                  </strong>
                 </div>
                 <div>
                   <span>Risk score</span>
-                  <strong>{result.riskScore}/100</strong>
+                  <strong>{riskScore}/100</strong>
                 </div>
                 <div>
                   <span>Risk level</span>
@@ -412,16 +503,19 @@ function App() {
                 </div>
                 <div>
                   <span>Impacted files</span>
-                  <strong>{result.impactedCount}</strong>
+                  <strong>{impactedCount}</strong>
                 </div>
                 <div>
                   <span>Impacted file list</span>
-                  <strong>{result.impactedFiles.join(", ") || "None"}</strong>
+                  <strong>
+                    {(result.impactedFiles || []).join(", ") || "None"}
+                  </strong>
                 </div>
               </div>
             ) : (
               <p className="graph-caption">
-                No analysis results yet. Run an analysis from the Overview page.
+                No analysis results yet. Run an analysis from the
+                Overview page.
               </p>
             )}
           </section>
@@ -441,7 +535,10 @@ function App() {
             ) : (
               <div className="history-table">
                 {history.map((item, index) => (
-                  <div className="history-row" key={`${item.date}-${index}`}>
+                  <div
+                    className="history-row"
+                    key={`${item.date}-${index}`}
+                  >
                     <div>
                       <strong>{item.file}</strong>
                       <span>{item.date}</span>
