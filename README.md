@@ -1,39 +1,93 @@
 # ChangeLens
 ### Intelligent Code Change Impact & Risk Analysis Platform
 
-ChangeLens is a full-stack web application designed to help developers understand the potential impact of source-code changes. It analyzes module dependencies, identifies potentially affected files, and evaluates change risk to support safer and more informed software development.
+**Understand the impact of code changes before they become problems.**
+
+ChangeLens is a full-stack web application designed to help developers understand how changes in source code can affect other parts of a project. It analyzes module dependencies, identifies potentially impacted files, and calculates a change-risk score to support safer software development.
 
 ---
 
+## Overview
+
+In software development, modifying one file can unexpectedly affect several connected modules. Identifying these dependencies manually can be time-consuming.
+
+ChangeLens aims to simplify this process by analyzing source-code relationships and presenting potential change impacts in an understandable format.
+
 ## Key Features
 
-- **Source Code Upload:** Upload multiple source-code files for analysis.
-- **Changed File Identification:** Select files for change-impact analysis.
-- **Dependency Analysis:** Examine relationships between source-code modules.
-- **Impact Detection:** Identify files that may be affected by a code change.
-- **Risk Assessment:** Calculate a change-risk score.
-- **Risk Classification:** Categorize assessed risk as Low, Medium, or High.
-- **Analysis Dashboard:** Review dependency and impact analysis results.
+- **Multi-file Source Code Upload** – Upload multiple source-code files for analysis.
+- **Changed File Selection** – Identify the files selected for impact analysis.
+- **Dependency Analysis** – Examine relationships between source-code modules.
+- **Impact Detection** – Identify files that may be affected by a change.
+- **Risk Assessment** – Calculate a score to represent potential change risk.
+- **Risk Classification** – Categorize risk into Low, Medium, and High levels.
+- **Analysis Dashboard** – Review dependency and impact analysis results.
 
-*Note: Analysis history persistence and complete end-to-end workflows require further verification.*
+*Note: Complete end-to-end workflows and persistent analysis history are still subject to verification.*
+
+---
 
 ## Technology Stack
 
-| Layer | Technologies |
+| Component | Technology |
 |---|---|
 | Frontend | React.js, Vite |
 | Backend | Node.js, Express.js |
 | Database | MongoDB |
-| API Communication | REST API |
-| Version Control | Git, GitHub |
-| AI Development Tool | Code0 for VS Code |
+| API | REST API |
+| Version Control | Git and GitHub |
+| Development Assistance | Code0 for VS Code |
 
-## Application Architecture
+---
 
-ChangeLens follows a frontend-backend architecture with separate modules for API handling and dependency analysis.
+## System Architecture
+
+ChangeLens uses a modular frontend-backend architecture. The frontend communicates with the backend through API endpoints, while the backend coordinates dependency analysis.
+
+```text
+                 ┌──────────────────────┐
+                 │      Developer       │
+                 └──────────┬───────────┘
+                            │
+                            ▼
+                 ┌──────────────────────┐
+                 │    React Frontend    │
+                 │      (Vite)          │
+                 └──────────┬───────────┘
+                            │
+                       REST API
+                            │
+                            ▼
+                 ┌──────────────────────┐
+                 │   Express Backend    │
+                 │                      │
+                 │  Analysis Controller │
+                 │     API Routes       │
+                 └──────────┬───────────┘
+                            │
+                            ▼
+                 ┌──────────────────────┐
+                 │ Dependency Analyzer  │
+                 │                      │
+                 │ Dependency Detection │
+                 │ Impact Identification│
+                 │ Risk Assessment      │
+                 └──────────┬───────────┘
+                            │
+                            ▼
+                 ┌──────────────────────┐
+                 │       MongoDB        │
+                 │  Intended persistence│
+                 └──────────────────────┘
+```
+
+*MongoDB persistence is intended but database connectivity and storage have not yet been fully verified.*
+
+### Project Structure
 
 ```text
 ChangeLens/
+│
 ├── client/
 │   ├── public/
 │   ├── src/
@@ -59,36 +113,34 @@ ChangeLens/
 └── README.md
 ```
 
-### Architecture Overview
+---
 
-1. **Frontend:** React provides the user interface for submitting source files and viewing analysis results.
-2. **Backend:** Express.js handles API requests and coordinates analysis operations.
-3. **Analysis Service:** The dependency analyzer examines module relationships and identifies potentially impacted files.
-4. **Database:** MongoDB is intended for persistent analysis history. Successful database connectivity and persistence still need verification.
+## Getting Started
 
-## Installation and Setup
+Follow these instructions to set up the project locally.
 
 ### Prerequisites
 
-- Node.js and npm
+- Node.js
+- npm
 - Git
-- MongoDB connection string for database functionality
+- MongoDB connection string (for database functionality)
 
-### 1. Clone the repository
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/divyadharshinir30/ChangeLens.git
 cd ChangeLens
 ```
 
-### 2. Install backend dependencies
+### 2. Install Backend Dependencies
 
 ```bash
 cd server
 npm install
 ```
 
-### 3. Configure environment variables
+### 3. Configure Environment Variables
 
 Create a `.env` file inside the `server` directory.
 
@@ -97,17 +149,21 @@ PORT=5000
 MONGODB_URI=YOUR_MONGODB_CONNECTION_STRING
 ```
 
-Replace the placeholder with your MongoDB connection string. Never upload credentials or `.env` files to GitHub.
+Replace the placeholder with your actual MongoDB connection string.
 
-### 4. Start the backend
+**Security:** Never commit your `.env` file, database credentials, or other secrets to GitHub.
+
+### 4. Start the Backend
+
+From the `server` directory, run:
 
 ```bash
 npm run dev
 ```
 
-### 5. Start the frontend
+### 5. Install and Start the Frontend
 
-Open a separate terminal from the project root:
+Open a second terminal from the project root and run:
 
 ```bash
 cd client
@@ -115,72 +171,84 @@ npm install
 npm run dev
 ```
 
-Open the local development URL displayed in the frontend terminal.
+Open the local development URL displayed in the terminal.
 
-*Check the scripts in each package.json if a command is unavailable.*
+*If a command is unavailable, check the scripts defined in the corresponding `package.json`.*
+
+---
 
 ## Testing and Verification
 
-Development-stage checks have been carried out using sample JavaScript files. Further verification is required before all workflows can be considered complete.
+Sample JavaScript files have been used during development to examine dependency-analysis behavior.
 
-Areas to test include:
+The following areas require testing and verification:
 
 - Source-code file analysis.
 - Dependency relationship identification.
 - Impacted-file detection.
 - Risk-score calculation.
 - Dashboard result presentation.
-- File-upload and frontend-backend integration.
+- File-upload functionality.
+- Frontend and backend integration.
 - MongoDB connectivity and persistent storage.
-- Invalid input and error handling.
+- Invalid input handling and error responses.
+
+Further testing across different project structures is required before considering all workflows production-ready.
+
+---
 
 ## Code0 Development Experience
 
-Code0, the VS Code AI development extension, was used during selected development activities. Its suggestions were reviewed as part of the implementation process.
+Code0, an AI-assisted development extension for VS Code, was used during selected development activities. Suggestions were reviewed as part of the implementation process.
 
-### Activity 1: Dependency Analyzer Review
+### Development Activity 1 – Dependency Analyzer Review
 
-- **Objective:** Review the dependency analysis implementation.
-- **Code0 contribution:** Assisted with reviewing the dependency analyzer and considering implementation improvements.
-- **Independent verification:** Reviewed the analyzer source code and examined its analysis output.
-- **Outcome:** Dependency analysis functionality was developed.
+- **Objective:** Review the dependency-analysis implementation.
+- **Code0 assistance:** Supported review of the dependency analyzer and possible implementation improvements.
+- **Verification:** Inspected the analyzer source code and examined sample analysis output.
+- **Outcome:** Dependency-analysis functionality was developed.
 
-### Activity 2: Backend Controller and API Routes
+### Development Activity 2 – Backend Organization
 
-- **Objective:** Review the organization of backend analysis functionality.
-- **Code0 contribution:** Assisted with reviewing the analysis controller and API route structure.
-- **Independent verification:** Inspected the controller and route files.
-- **Outcome:** Backend functionality was organized into separate controller and route modules.
+- **Objective:** Review the structure of backend analysis functionality.
+- **Code0 assistance:** Supported review of the analysis controller and API route organization.
+- **Verification:** Inspected the controller and route files.
+- **Outcome:** Backend functionality was separated into controller and route modules.
 
-### Activity 3: Frontend and Backend Integration
+### Development Activity 3 – Frontend and Backend Integration
 
-- **Objective:** Connect the frontend with backend analysis functionality.
-- **Code0 contribution:** Integration assistance was explored.
-- **Independent verification:** Further end-to-end verification is required.
-- **Outcome:** Integration work was carried out, with additional workflow testing pending.
+- **Objective:** Work on connecting frontend functionality with backend analysis operations.
+- **Code0 assistance:** Integration suggestions were explored.
+- **Verification:** Complete end-to-end verification remains pending.
+- **Outcome:** Integration work was carried out, with additional workflow testing required.
 
-*These activities should be retained only to the extent that they accurately reflect the work performed using Code0.*
+*These descriptions should reflect activities actually performed using Code0. Add further activities only when you have genuinely completed and independently verified them.*
+
+---
 
 ## Current Limitations
 
-- MongoDB Atlas connectivity and persistent analysis history are pending verification.
+- MongoDB Atlas connectivity and persistent analysis history require verification.
 - Dynamic JavaScript imports are not currently supported.
-- Additional testing is needed for different project structures and source-code file types.
+- Additional testing is needed for different source-code structures and import patterns.
 - File-upload and complete frontend-backend workflows require further verification.
 
-## Future Improvements
+## Future Enhancements
 
 - Complete and verify MongoDB-backed analysis history.
-- Improve support for additional programming languages and import patterns.
-- Expand automated testing coverage.
-- Improve input validation and error handling.
-- Enhance dependency visualization and analysis reporting.
+- Expand support for programming languages and import patterns.
+- Improve dependency visualization.
+- Increase automated testing coverage.
+- Strengthen input validation and error handling.
+- Enhance analysis reporting and usability.
+
+---
 
 ## Project Status
 
 **Under Development**
 
-ChangeLens demonstrates an approach to dependency analysis and change-risk assessment. Database persistence, broader workflow verification, and additional testing remain development priorities.
+ChangeLens demonstrates an approach to source-code dependency analysis and change-impact assessment. Further database integration, workflow verification, and testing are planned improvements.
 
 ---
 
@@ -188,4 +256,10 @@ ChangeLens demonstrates an approach to dependency analysis and change-risk asses
 
 **Divya Dharshini**
 
-GitHub: https://github.com/divyadharshinir30/ChangeLens
+GitHub: [@divyadharshinir30](https://github.com/divyadharshinir30)
+
+Project Repository: [ChangeLens](https://github.com/divyadharshinir30/ChangeLens)
+
+---
+
+*Built as a software development project focused on understanding code dependencies and reducing change-related risks.*
